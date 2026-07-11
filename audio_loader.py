@@ -1,6 +1,7 @@
 import whisper
 import re
 import os
+import json
 
 model = whisper.load_model("base")
 
@@ -59,19 +60,19 @@ def carregar_audio(caminho_audio):
 
     nome_arquivo = os.path.basename(caminho_audio)
     nome_sem_extensao = os.path.splitext(nome_arquivo)[0]
+
     caminho_txt = f"transcricoes/{nome_sem_extensao}.txt"
+    caminho_json = f"transcricoes/{nome_sem_extensao}_segments.json"
 
     # =========================
     # CACHE TXT
     # =========================
+    if os.path.exists(caminho_json):
 
-    if os.path.exists(caminho_txt):
-        print("\n⚠️ TXT encontrado, mas sem timestamps.")
-        print("🎤 Reprocessando para manter timestamps...")
+        print("\n📦 Cache de segmentos encontrado!")
 
-        resultado = model.transcribe(caminho_audio)
-
-        segmentos = resultado["segments"]
+        with open(caminho_json, "r", encoding="utf-8") as f:
+            segmentos = json.load(f)
 
         partes = dividir_texto_segmentos(segmentos)
 
@@ -87,6 +88,7 @@ def carregar_audio(caminho_audio):
             })
 
         return chunks
+    
     # =========================
     # TRANSCRIÇÃO
     # =========================
@@ -94,6 +96,7 @@ def carregar_audio(caminho_audio):
     print("\n🎤 Transcrevendo áudio...")
     resultado = model.transcribe(caminho_audio)
     texto_completo = resultado["text"]
+    segmentos = resultado["segments"]
 
     # =========================
     # SALVAR TXT
@@ -102,6 +105,9 @@ def carregar_audio(caminho_audio):
     os.makedirs("transcricoes", exist_ok=True)
     with open(caminho_txt, "w", encoding="utf-8") as f:
         f.write(texto_completo)
+    with open(caminho_json, "w", encoding="utf-8") as f:
+        json.dump(segmentos, f, ensure_ascii=False)
+
     print(f"\n✅ Transcrição salva em: {caminho_txt}")
     segmentos = resultado["segments"]
     partes = dividir_texto_segmentos(segmentos)

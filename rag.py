@@ -1,6 +1,7 @@
 import faiss
 import numpy as np
 import pickle
+import hashlib
 import os
 from sentence_transformers import SentenceTransformer
 
@@ -28,52 +29,84 @@ def criar_indice(embeddings):
 
     return index
 
-
 # =========================
 # BUSCA
 # =========================
 
 def buscar(query, textos, index, k=5):
+
     query_embedding = model.encode([query])
-    query_embedding = np.array(query_embedding).astype("float32")
+    query_embedding = np.array(
+        query_embedding
+    ).astype("float32")
 
-    _, indices = index.search(query_embedding, k)
+    distancias, indices = index.search(
+        query_embedding,
+        k
+    )
 
-    return [textos[i] for i in indices[0]]
+    resultados = []
 
+    for distancia, idx in zip(
+        distancias[0],
+        indices[0]
+    ):
 
+        if distancia < 1.0:
+            resultados.append(
+                textos[idx]
+            )
+
+    return resultados
 # =========================
 # CACHE INTELIGENTE (SALVAR)
 # =========================
 
-def salvar_cache(index, embeddings, textos):
-    faiss.write_index(index, "cache/faiss.index")
+def salvar_cache(index, embeddings, textos, video_id):
+    os.makedirs("cache", exist_ok=True)
 
-    with open("cache/embeddings.pkl", "wb") as f:
-        pickle.dump(embeddings, f)
+    cache_file = f"cache/{video_id}.pkl"
 
-    with open("cache/textos.pkl", "wb") as f:
-        pickle.dump(textos, f)
+    with open(cache_file, "wb") as f:
 
-    print("💾 Cache salvo com sucesso!")
+        pickle.dump(
+            {
+                "index": index,
+                "embeddings": embeddings,
+                "textos": textos
+            },
+            f
+        )
 
 
 # =========================
 # CACHE INTELIGENTE (CARREGAR)
 # =========================
 
-def carregar_cache():
-    if not os.path.exists("cache/faiss.index"):
+def carregar_cache(video_id):
+    cache_file = f"cache/{video_id}.pkl"
+
+    if not os.path.exists(cache_file):
+
         return None, None, None
 
-    index = faiss.read_index("cache/faiss.index")
+    with open(cache_file, "rb") as f:
 
-    with open("cache/embeddings.pkl", "rb") as f:
-        embeddings = pickle.load(f)
+        dados = pickle.load(f)
 
-    with open("cache/textos.pkl", "rb") as f:
-        textos = pickle.load(f)
+    return (
+        dados["index"],
+        dados["embeddings"],
+        dados["textos"]
+    )
 
-    print("📦 Cache carregado!")
 
-    return index, embeddings, textos
+def gerar_id_video(caminho_arquivo):
+
+    nome = os.path.basename(
+        caminho_arquivo
+    )
+
+    return hashlib.md5(
+        nome.encode()
+    ).hexdigest()
