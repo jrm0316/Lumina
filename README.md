@@ -1,7 +1,7 @@
-# VideoGPT
+# Lumina
 Sistema multimodal de IA capaz de conversar com vídeos, áudios e conteúdos do YouTube utilizando RAG, Whisper, FAISS e busca semântica.
 
-🎥 VideoGPT — Chat com Vídeos usando IA Generativa + RAG
+🎥 Lumina — Chat com Vídeos usando IA Generativa + RAG
 Sistema inteligente de análise de vídeos utilizando IA Generativa, RAG (Retrieval-Augmented Generation), busca semântica e embeddings vetoriais.
 O projeto permite enviar vídeos, áudios ou links do YouTube e conversar com o conteúdo do vídeo utilizando linguagem natural.
 
@@ -62,7 +62,7 @@ Sistema de recuperação contextual para melhorar respostas da IA.
 Responsável pela geração das respostas contextuais.                                
 
 ➤ Estrutura do Projeto                               
-VideoGPT/                            
+Lumina/                            
 │                        
 ├── streamlit_app.py                                   
 ├── rag.py                                    
