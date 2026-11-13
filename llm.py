@@ -38,7 +38,7 @@ PERGUNTA:
 
     response = client.chat.completions.create(
         messages=[{"role": "user", "content": prompt}],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -76,7 +76,7 @@ Responda em português.
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -108,7 +108,7 @@ Seja objetivo.
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -146,7 +146,7 @@ Transcrição:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -182,7 +182,7 @@ Responda em português.
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -221,7 +221,7 @@ Responda em português.
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -250,7 +250,7 @@ Responda em até 3 linhas.
                 "content": prompt
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -281,7 +281,7 @@ Responda em português.
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -311,7 +311,7 @@ Texto:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -348,7 +348,7 @@ Transcrição:
                 "content": prompt
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -374,7 +374,7 @@ Conteúdo:
                 "content": prompt
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -423,7 +423,7 @@ Texto:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -453,7 +453,7 @@ Conteúdo:
                 "content": prompt
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -491,7 +491,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -522,7 +522,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -575,7 +575,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -607,7 +607,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -665,7 +665,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -700,7 +700,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -732,7 +732,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -762,7 +762,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -801,7 +801,7 @@ Transcrição:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -835,7 +835,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -867,7 +867,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -895,7 +895,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -924,7 +924,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -956,7 +956,7 @@ Conteúdo:
                 "content": prompt
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1037,7 +1037,7 @@ Transcrição:
                 "content": prompt
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1069,7 +1069,7 @@ Transcrição:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1102,7 +1102,7 @@ Crie:
                 "content": prompt
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1141,7 +1141,7 @@ Transcrição:
                 "content": prompt
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1180,7 +1180,7 @@ Transcrição:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1218,7 +1218,7 @@ Transcrição:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1254,7 +1254,7 @@ Transcrição:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1299,7 +1299,7 @@ Transcrição:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1337,7 +1337,7 @@ Conteúdo:
             }
         ],
 
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content
@@ -1370,7 +1370,7 @@ Conteúdo:
                 "content": prompt
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-20b"
     )
 
     return response.choices[0].message.content

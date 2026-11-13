@@ -1,0 +1,16 @@
+streamlit
+openai-whisper
+torch
+sentence-transformers
+faiss-cpu
+groq
+python-dotenv
+yt-dlp
+pandas
+numpy
+matplotlib
+rank-bm25
+wordcloud
+gTTS
+reportlab
+python-docx

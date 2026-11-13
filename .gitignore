@@ -1,14 +1,31 @@
+# Credenciais
 .env
+.env.*
+!.env.example
 
+# Ambientes virtuais
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Arquivos temporários
 audios/
 temp/
 cache/
 transcricoes/
 
-__pycache__/
-
+# Vídeos e áudios
 *.mp4
 *.mp3
 *.wav
+
+# Dados gerados
 *.faiss
 *.npy
+favoritos.json
+historico_estudos.json
+projetos.json
+historico_videos.json
